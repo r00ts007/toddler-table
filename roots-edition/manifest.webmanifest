@@ -2,7 +2,8 @@
   "name": "The Global Toddler Table — Roots Edition",
   "short_name": "Roots Edition",
   "description": "A dairy-free, land-meat-free family food system for toddlers and young children.",
-  "start_url": "./index.html",
+  "id": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "background_color": "#2c5f4a",
@@ -26,7 +27,7 @@
       "name": "Dinner tonight",
       "short_name": "Tonight",
       "description": "Fastest dinners, matched to what you have",
-      "url": "./index.html#tonight",
+      "url": "./#tonight",
       "icons": [
         {
           "src": "./icon-192.png",
@@ -39,7 +40,7 @@
       "name": "Day fell apart?",
       "short_name": "Emergency",
       "description": "10 emergency and no-cook meals",
-      "url": "./index.html#emergency",
+      "url": "./#emergency",
       "icons": [
         {
           "src": "./icon-192.png",
@@ -51,7 +52,7 @@
     {
       "name": "Grocery list",
       "short_name": "Grocery",
-      "url": "./index.html#grocery",
+      "url": "./#grocery",
       "icons": [
         {
           "src": "./icon-192.png",
@@ -63,7 +64,7 @@
     {
       "name": "Plan the week",
       "short_name": "Plan",
-      "url": "./index.html#planner",
+      "url": "./#planner",
       "icons": [
         {
           "src": "./icon-192.png",

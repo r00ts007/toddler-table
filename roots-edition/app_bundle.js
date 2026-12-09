@@ -761,7 +761,7 @@ const appData = {
         <div class="subtitle">ROOTS EDITION</div>
         <div class="tag">One family meal, adapted for ages 1–3, 4–6 and 7+.</div>
         <div class="tag">No dairy, and no beef, pork or poultry. Built on fish, eggs, beans and plants. Soy is optional.</div>
-        <div class="tag">42 recipes, including 10 for nights with no time to cook.</div>
+        <div class="tag">47 recipes, including 10 for nights with no time to cook.</div>
         <div class="motto">"Nourish the child. Honor the food. Share the table."</div>
       </div>
 
@@ -982,7 +982,7 @@ const appData = {
         <tr><td>Oat flour</td><td>Binder for cakes and patties</td></tr>
         <tr><td>Short-cut pasta</td><td>Shells, fusilli or ditalini; cut short for safe chewing</td></tr>
         <tr><td>Whole-grain bread &amp; pita</td><td>Soft, easily compressible</td></tr>
-        <tr><td>Ground flax &amp; chia</td><td>Plant ALA omega-3; never serve whole/dry</td></tr>
+        <tr><td>Ground flax &amp; chia</td><td>Plant ALA omega-3; chia ground, or whole only when fully gelled—never dry; flax ground</td></tr>
         <tr><td>Corn, canned or frozen</td><td>For the Three Sisters bowl; chop finely for safety</td></tr>
         <tr><td>Frozen peas</td><td>Convenient color and iron contributor</td></tr>
       </table>
@@ -1075,6 +1075,8 @@ const appData = {
       <p>Refrigerate cooked food within 2 hours. Most cooked foundations keep about 3–4 days refrigerated; fish and egg dishes are best used sooner, generally within 1–2 days. Freeze in small portions and label with the date. Most frozen cooked components are best used within about 1–2 months for quality.</p>
       <p>Thaw preferably overnight in the refrigerator. Reheat leftovers thoroughly to steaming hot or 165°F / 74°C, then cool to lukewarm before serving. Reheat only once. Do not leave cooked food sitting at room temperature.</p>
       <p>For broth and cooked foundations, cool promptly before refrigerating or freezing. Use small containers or shallow portions to speed cooling.</p>
+      <p><strong>No-cook soaked foods</strong> (overnight oats, chia pudding): soak in the refrigerator, never at room temperature, and eat within 2 days. Use rolled oats for no-cook recipes; steel-cut oats should be cooked.</p>
+      <p><strong>Chia:</strong> serve finely ground, or whole only after soaking in liquid until fully gelled, with no dry or crunchy seeds left. Never serve dry chia. Ground is the gentlest choice for the youngest eaters.</p>
       <h2>Allergen Reminder</h2>
       <p>These recipes may contain egg, fish, peanut, sesame, sunflower, soy, coconut, wheat and oats (use certified gluten-free oats if avoiding gluten). Some variations suggest tree-nut butters or shellfish (the shrimp option in Recipe 13). Use them when the child has already been safely introduced to the relevant food. If an allergen is new, introduce it in an appropriate form and follow the family's pediatric guidance, particularly when allergy risk is elevated.</p>
     `
@@ -1887,7 +1889,7 @@ function openFromSearch(id) {
 }
 
 // Sidebar recipe groups. Under the "All" view, recipes are collapsed into one
-// row per meal category so the 42 recipes don't bury the guides. A group opens
+// row per meal category so the 47 recipes don't bury the guides. A group opens
 // when tapped, when it holds the recipe being viewed, or while a search or
 // allergen filter is narrowing the list. Picking a single category chip still
 // shows that category's recipes as a plain list.

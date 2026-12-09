@@ -378,8 +378,8 @@
     "category": "dinner",
     "influence": "Broad Indigenous North American foodway-inspired",
     "role": "Plant protein · carbohydrate · vegetables",
-    "ingredients": "Well-cooked beans; very soft corn; winter squash; olive oil",
-    "method": "Simmer beans until very soft (see Recipe 28). Steam squash 10–12 minutes until fully soft. Cook corn kernels 5 minutes until tender, then finely chop — no whole kernels at this age. Mash beans and squash together; fold in chopped corn and oil.",
+    "ingredients": "Well-cooked beans; very soft corn; winter squash; olive oil; squeeze of lime or soft chopped tomato",
+    "method": "Simmer beans until very soft (see Recipe 28). Steam squash 10–12 minutes until fully soft. Cook corn kernels 5 minutes until tender, then finely chop — no whole kernels at this age. Mash beans and squash together; fold in chopped corn and oil. Finish with a squeeze of lime or soft chopped tomato, the vitamin-C partner for the beans.",
     "safety": "Chop corn finely — no whole kernels; mash beans and squash.",
     "variations": "Wild rice where appropriate and safely textured. This is a broad foodway-inspired framework, not a claim to represent any one Nation.",
     "baseYield": "1 toddler serving",
@@ -512,7 +512,7 @@
     "influence": "Global family-table recipe",
     "role": "Energy · ALA omega-3",
     "ingredients": "½ banana; ½ tsp finely ground chia; optional fortified dairy-free yogurt",
-    "method": "Mash banana thoroughly with a fork until no lumps remain. Stir in finely ground chia (grind whole seeds first — never serve whole/dry chia at this age). Mix in yogurt if using.",
+    "method": "Mash banana thoroughly with a fork until no lumps remain. Stir in finely ground chia (use finely ground chia here — there's no soaking time; see the chia rule in Storage & Food Safety). Mix in yogurt if using.",
     "safety": "Do not serve dry seeds.",
     "variations": "Ground flax as alternate ALA.",
     "baseYield": "1 snack",
@@ -986,6 +986,135 @@
     ],
     "allergens": [
       "Soy"
+    ]
+  },
+  {
+    "id": "rec-43",
+    "title": "43 Sardine, Tomato & Plantain Stew",
+    "category": "dinner",
+    "influence": "West African pantry-inspired",
+    "role": "DHA/EPA · calcium from soft bones · vitamin D · energy · greens",
+    "ingredients": "~1 oz canned sardines with soft bones, in water or olive oil (no-salt-added or lower-sodium); ¼ cup mild family tomato sauce (Recipe 30); ½ cup cooked greens; ½ ripe plantain; 1 tsp olive oil",
+    "method": "Steam plantain rounds 8-10 minutes until a fork passes through with no resistance. Warm the tomato sauce in a small pan 2-3 minutes. Drain the sardines and mash them thoroughly with a fork, soft bones included, until no bone pieces can be felt; run your fingers through and remove any firm or sharp piece. Stir sardines and finely chopped greens into the warm sauce for 2-3 minutes. Mash the plantain with the oil and serve the stew over it.",
+    "safety": "Mash bones completely and check by hand every time. Sardines are a lower-mercury Best Choice; count this as one of the week's fish servings. Chop greens finely, with no fibrous stems.",
+    "variations": "Groundnut-style sauce: once peanut has been safely introduced, stir 1 tsp smooth peanut butter into the warm sauce until no streak remains, never a thick spoonful. Swap the base: soft rice or mashed sweet potato instead of plantain. Adult portion: after removing the toddler share, add onion, pepper or chili and season to taste.",
+    "baseYield": "~1 oz fish + plantain and greens",
+    "prepTime": "5 min",
+    "cookTime": "10 min",
+    "difficulty": "Easy",
+    "dietary": [
+      "Dairy-free",
+      "Gluten-free"
+    ],
+    "allergens": [
+      "Fish"
+    ],
+    "allergenNotes": [
+      "Peanut only in the groundnut-style variation",
+      "Recipe 30 is unsalted; check labels on store-bought sauce"
+    ]
+  },
+  {
+    "id": "rec-44",
+    "title": "44 Quinoa & Mango Morning Porridge",
+    "category": "breakfast",
+    "influence": "Global family-table recipe",
+    "role": "Energy · fruit · healthy fat · ALA omega-3",
+    "ingredients": "¼ cup cooked quinoa; ½ cup water or fortified unsweetened plant beverage; 2 Tbsp mashed ripe mango; 1 tsp sunflower seed butter; ½ tsp ground flax",
+    "method": "Cook quinoa per package directions (about 15 minutes simmered, covered) until very soft. Warm the portion with the liquid 2-3 minutes, mashing until no firm grain remains. Off heat, stir in mango and flax, then the sunflower seed butter until no streak or clump remains. Thin to spoonable; cool to lukewarm.",
+    "safety": "Mash quinoa well for the youngest. Mix seed butter fully in; never serve a thick sticky spoonful. Choose a fortified beverage without soy or gluten if the family avoids them.",
+    "variations": "Pear version: swap the mango for 2 Tbsp mashed ripe pear. Tahini version: 1 tsp tahini instead of sunflower butter once sesame has been safely introduced. Banana version: mash in ½ banana instead of mango; for older children, serve the mango diced small on the side.",
+    "baseYield": "1 toddler serving",
+    "prepTime": "5 min",
+    "cookTime": "15 min",
+    "difficulty": "Easy",
+    "dietary": [
+      "Plant-based",
+      "Dairy-free",
+      "Gluten-free"
+    ],
+    "allergens": [
+      "Sunflower"
+    ],
+    "allergenNotes": [
+      "Sesame only in the tahini variation",
+      "Plant beverage: soy beverage contains soy; oat beverage counts as gluten unless certified gluten-free"
+    ]
+  },
+  {
+    "id": "rec-45",
+    "title": "45 White Bean & Avocado Spread with Soft Carrot Sticks",
+    "category": "snack",
+    "influence": "Global family-table recipe",
+    "role": "Plant protein · iron · healthy fat · vegetables",
+    "ingredients": "½ cup low-sodium white beans; ¼ avocado; 1 tsp olive oil; squeeze of lemon; soft carrot",
+    "method": "Cut carrot into finger-length sticks and steam 5-6 minutes until fully tender. Mash beans, avocado, oil and lemon together with a fork until smooth. Serve the spread with the soft carrot sticks for dipping, or spread it onto them.",
+    "safety": "Carrot sticks must be soft enough to mash between finger and thumb; no hard raw pieces. Mash beans well to remove firm skins.",
+    "variations": "Toast version: spread thinly on soft toast strips (contains gluten). Sweet potato version: soft sweet potato wedges instead of carrot. Herb version: stir in finely chopped soft herbs; for older children, serve alongside soft roasted vegetables (Recipe 29).",
+    "baseYield": "1 snack",
+    "prepTime": "5 min",
+    "cookTime": "6 min",
+    "difficulty": "Easy",
+    "dietary": [
+      "Plant-based",
+      "Dairy-free",
+      "Gluten-free"
+    ],
+    "allergens": [],
+    "allergenNotes": [
+      "Gluten only in the toast variation"
+    ]
+  },
+  {
+    "id": "rec-46",
+    "title": "46 Overnight Banana Oats",
+    "category": "breakfast",
+    "influence": "Global family-table recipe",
+    "role": "Energy · fruit · calcium and vitamin D opportunity",
+    "ingredients": "¼ cup rolled oats; ½ cup fortified unsweetened plant beverage; ½ banana; optional ½ tsp finely ground chia or ground flax",
+    "method": "The night before, mash the banana in a small jar, then stir in the oats and plant beverage (and ground chia or flax, if using) until no dry oats remain. Cover and refrigerate overnight; never leave it to soak at room temperature. In the morning, stir well, mash any firmer oats for the youngest, and loosen with a splash of beverage. Serve cold, or warm gently 2-3 minutes and cool to lukewarm.",
+    "safety": "Use rolled (old-fashioned) oats, which are heat-treated during processing; steel-cut oats should be cooked. If adding chia or flax, use it finely ground, never whole or dry. Keep refrigerated and eat within 2 days.",
+    "variations": "Pear-tahini: swap the banana for 2 Tbsp mashed ripe pear and stir in 1 tsp tahini completely. Mango-sunflower: swap the banana for 2 Tbsp mashed ripe mango and mix in 1 tsp sunflower seed butter completely, never a thick spoonful. Berry version: use fortified unsweetened dairy-free yogurt for half the beverage and top with berries quartered lengthwise or mashed.",
+    "baseYield": "1 toddler serving",
+    "prepTime": "5 min",
+    "cookTime": "0 min (soaks overnight in the fridge)",
+    "difficulty": "Easy",
+    "dietary": [
+      "Plant-based",
+      "Dairy-free"
+    ],
+    "allergens": [
+      "Gluten"
+    ],
+    "allergenNotes": [
+      "Gluten: oats — use certified gluten-free oats if avoiding gluten",
+      "Plant beverage: soy beverage contains soy; oat beverage counts as gluten unless certified gluten-free",
+      "Sesame and sunflower only in variations; the berry variation's dairy-free yogurt is often soy-based"
+    ]
+  },
+  {
+    "id": "rec-47",
+    "title": "47 Mango Chia Pudding",
+    "category": "snack",
+    "influence": "Global family-table recipe",
+    "role": "ALA omega-3 · fruit · calcium and vitamin D opportunity",
+    "ingredients": "1 Tbsp chia, finely ground or whole (see the chia rule); ½ cup fortified unsweetened plant beverage; 2 Tbsp mashed ripe mango",
+    "method": "Whisk the chia into the plant beverage until no clumps remain. Cover and refrigerate at least 30 minutes (whole seeds: overnight), until thick and fully gelled with no dry or crunchy seeds left. Stir well, loosen with a splash of beverage to a smooth, spoonable texture, and swirl in the mango.",
+    "safety": "Never serve dry chia. Whole seeds only once fully gelled; for the youngest, ground chia is the gentlest choice. Serve by spoon. Keep refrigerated and eat within 2 days. Offer water with it.",
+    "variations": "Banana version: swap the mango for ½ banana, mashed. Berry version: top with berries quartered lengthwise or mashed. Sunflower version: stir in 1 tsp sunflower seed butter completely, never a thick spoonful.",
+    "baseYield": "1 snack",
+    "prepTime": "3 min",
+    "cookTime": "0 min (sets 30 min or overnight in the fridge)",
+    "difficulty": "Easy",
+    "dietary": [
+      "Plant-based",
+      "Dairy-free",
+      "Gluten-free"
+    ],
+    "allergens": [],
+    "allergenNotes": [
+      "Plant beverage: soy beverage contains soy; oat beverage counts as gluten unless certified gluten-free",
+      "Sunflower only in a variation"
     ]
   }
 ]
