@@ -1,0 +1,925 @@
+{
+  "version": 1,
+  "about": "The Roots Edition food library: foods the book itself names for each nutritional job, with the book's own allergen tags and toddler-prep notes. Built 2026-12-06 from Global_Toddler_Table_Roots_Edition_MASTER.md. Used by the app's Family Food List and by the roots-recipe-drafter skill. Change only with the author's approval, and keep it in step with MASTER.",
+  "jobs": {
+    "anchor": {
+      "label": "Anchor",
+      "means": "protein and/or iron"
+    },
+    "energy": {
+      "label": "Energy",
+      "means": "grain or root"
+    },
+    "color": {
+      "label": "Color",
+      "means": "fruits and vegetables"
+    },
+    "fat": {
+      "label": "Fat",
+      "means": "energy density and essential fats"
+    },
+    "cover": {
+      "label": "Cover",
+      "means": "calcium, vitamin D, B12 and iodine, planned deliberately"
+    }
+  },
+  "allergenList": [
+    "Egg",
+    "Fish",
+    "Soy",
+    "Gluten",
+    "Sesame",
+    "Peanut",
+    "Sunflower",
+    "Coconut"
+  ],
+  "foods": [
+    {
+      "id": "salmon",
+      "name": "Salmon",
+      "jobs": [
+        "anchor",
+        "fat",
+        "cover"
+      ],
+      "allergens": [
+        "Fish"
+      ],
+      "plant": false,
+      "keywords": [
+        "salmon",
+        "fish"
+      ],
+      "prep": "Lower-mercury Best Choice. Flake and check every piece for bones. About 1 oz for ages 1–3.",
+      "source": "Grocery List; Fish & Mercury; Vitamin D Sources"
+    },
+    {
+      "id": "trout",
+      "name": "Trout",
+      "jobs": [
+        "anchor",
+        "fat",
+        "cover"
+      ],
+      "allergens": [
+        "Fish"
+      ],
+      "plant": false,
+      "keywords": [
+        "trout",
+        "fish"
+      ],
+      "prep": "Lower-mercury Best Choice. Has fine pin bones — check every piece by hand.",
+      "source": "Grocery List; Recipe 13; Fish & Mercury"
+    },
+    {
+      "id": "sardines",
+      "name": "Canned sardines with soft bones",
+      "jobs": [
+        "anchor",
+        "fat",
+        "cover"
+      ],
+      "allergens": [
+        "Fish"
+      ],
+      "plant": false,
+      "keywords": [
+        "sardine",
+        "sardines",
+        "fish"
+      ],
+      "prep": "Lower-mercury Best Choice. Mash the soft bones completely and check by hand. Soft bones supply calcium.",
+      "source": "Recipes 11, 39; Soy-Free Calcium table"
+    },
+    {
+      "id": "white-fish",
+      "name": "White fish (pollock, haddock, sole or tilapia)",
+      "jobs": [
+        "anchor"
+      ],
+      "allergens": [
+        "Fish"
+      ],
+      "plant": false,
+      "keywords": [
+        "white fish",
+        "pollock",
+        "haddock",
+        "sole",
+        "tilapia",
+        "fish"
+      ],
+      "prep": "Choose a lower-mercury Best Choice. Flake and bone-check every time.",
+      "source": "Fish & Mercury; Recipes 18, 19"
+    },
+    {
+      "id": "eggs",
+      "name": "Eggs",
+      "jobs": [
+        "anchor",
+        "cover"
+      ],
+      "allergens": [
+        "Egg"
+      ],
+      "plant": false,
+      "keywords": [
+        "egg",
+        "eggs"
+      ],
+      "prep": "Cook until fully set — no wet or glossy spots.",
+      "source": "Grocery List; Vitamin D Sources; B12 Check"
+    },
+    {
+      "id": "red-lentils",
+      "name": "Red lentils",
+      "jobs": [
+        "anchor"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "lentil",
+        "lentils",
+        "red lentils"
+      ],
+      "prep": "No soaking needed. Simmer 15–18 minutes until broken down. Pair with a vitamin-C food.",
+      "source": "Grocery List; Before You Cook; Iron Rule"
+    },
+    {
+      "id": "black-beans",
+      "name": "Black beans",
+      "jobs": [
+        "anchor"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "black bean",
+        "black beans",
+        "beans"
+      ],
+      "prep": "Soak 8–12 hours, drain, rinse, cook until mashable. Mash for younger eaters. Pair with mango or tomato.",
+      "source": "Grocery List; Iron Rule"
+    },
+    {
+      "id": "chickpeas",
+      "name": "Chickpeas",
+      "jobs": [
+        "anchor"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "chickpea",
+        "chickpeas",
+        "garbanzo"
+      ],
+      "prep": "Soak 8–12 hours, drain, rinse, cook until soft. Mash well. Pair with lemon or mango.",
+      "source": "Grocery List; Iron Rule"
+    },
+    {
+      "id": "white-beans",
+      "name": "White beans (navy or cannellini)",
+      "jobs": [
+        "anchor",
+        "cover"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "white bean",
+        "white beans",
+        "navy",
+        "cannellini",
+        "beans"
+      ],
+      "prep": "Mash well. A calcium contributor, not a calcium anchor.",
+      "source": "Grocery List; Soy-Free Calcium table"
+    },
+    {
+      "id": "tofu",
+      "name": "Calcium-set firm tofu",
+      "jobs": [
+        "anchor",
+        "cover"
+      ],
+      "allergens": [
+        "Soy"
+      ],
+      "plant": true,
+      "keywords": [
+        "tofu",
+        "soy"
+      ],
+      "prep": "Crumble into soft curds. Check the label: calcium depends on the coagulant. Pair with broccoli or peppers.",
+      "source": "Grocery List; Calcium Anchors; Iron Rule"
+    },
+    {
+      "id": "hummus",
+      "name": "Smooth hummus",
+      "jobs": [
+        "anchor",
+        "fat"
+      ],
+      "allergens": [
+        "Sesame"
+      ],
+      "plant": true,
+      "keywords": [
+        "hummus",
+        "chickpea",
+        "chickpeas",
+        "tahini",
+        "sesame"
+      ],
+      "prep": "Plain, low-sodium. Thin with a little water for easy spreading.",
+      "source": "Grocery List; Recipe 24"
+    },
+    {
+      "id": "oats",
+      "name": "Rolled oats",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "plant": true,
+      "keywords": [
+        "oat",
+        "oats",
+        "oatmeal"
+      ],
+      "prep": "Counted as gluten unless certified gluten-free. Cook until creamy.",
+      "source": "Grocery List; Allergen tagging rules"
+    },
+    {
+      "id": "oat-flour",
+      "name": "Oat flour",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "plant": true,
+      "keywords": [
+        "oat flour",
+        "oat",
+        "oats"
+      ],
+      "prep": "Binder for cakes and patties. Counted as gluten unless certified gluten-free.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "millet",
+      "name": "Millet",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "millet"
+      ],
+      "prep": "Simmer 18–20 minutes until the grains burst; mash so no firm grain remains.",
+      "source": "Grocery List; Recipe 04"
+    },
+    {
+      "id": "quinoa",
+      "name": "Quinoa",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "quinoa"
+      ],
+      "prep": "Cook fully, about 15 minutes covered.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "rice",
+      "name": "Rice (brown or white)",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "rice"
+      ],
+      "prep": "Cook soft enough to mash easily.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "pasta",
+      "name": "Short-cut pasta",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "plant": true,
+      "keywords": [
+        "pasta",
+        "wheat"
+      ],
+      "prep": "Shells, fusilli or ditalini, cooked very soft and cut short.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "bread",
+      "name": "Whole-grain bread & pita",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [
+        "Gluten"
+      ],
+      "plant": true,
+      "keywords": [
+        "bread",
+        "toast",
+        "pita",
+        "wheat"
+      ],
+      "prep": "Soft and easily compressible; cut into strips.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "sweet-potato",
+      "name": "Sweet potatoes",
+      "jobs": [
+        "energy",
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "sweet potato",
+        "sweet potatoes"
+      ],
+      "prep": "Cook until it mashes between finger and thumb.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "potato",
+      "name": "Potatoes",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "potato",
+        "potatoes"
+      ],
+      "prep": "Cook until very soft.",
+      "source": "Nutritional Architecture; Recipe 15"
+    },
+    {
+      "id": "plantain",
+      "name": "Plantains (very ripe)",
+      "jobs": [
+        "energy"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "plantain",
+        "plantains"
+      ],
+      "prep": "Steam or soften until a fork passes through with no resistance.",
+      "source": "Grocery List; Recipe 02"
+    },
+    {
+      "id": "corn",
+      "name": "Corn (canned or frozen)",
+      "jobs": [
+        "energy",
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "corn"
+      ],
+      "prep": "Chop finely — no whole kernels for young eaters.",
+      "source": "Grocery List; Recipe 17"
+    },
+    {
+      "id": "bananas",
+      "name": "Bananas",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "banana",
+        "bananas"
+      ],
+      "prep": "Mash or slice thin.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "pears",
+      "name": "Pears",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "pear",
+        "pears"
+      ],
+      "prep": "Ripe, mashed or finely prepared.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "mango",
+      "name": "Mangoes",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "vitaminC": true,
+      "keywords": [
+        "mango",
+        "mangoes"
+      ],
+      "prep": "Ripe, diced small. A vitamin-C partner for chickpeas and black beans.",
+      "source": "Grocery List; Iron Rule"
+    },
+    {
+      "id": "berries",
+      "name": "Berries (blueberry, raspberry)",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "vitaminC": true,
+      "keywords": [
+        "berry",
+        "berries",
+        "blueberry",
+        "blueberries",
+        "raspberry",
+        "raspberries"
+      ],
+      "prep": "Quarter large berries lengthwise; mash small ones. No whole round berries when choking risk is present.",
+      "source": "Grocery List; Recipe 25"
+    },
+    {
+      "id": "squash",
+      "name": "Winter squash or pumpkin",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "squash",
+        "pumpkin"
+      ],
+      "prep": "Steam until very soft; mash.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "broccoli",
+      "name": "Broccoli",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "vitaminC": true,
+      "keywords": [
+        "broccoli"
+      ],
+      "prep": "Steam until fully tender. A vitamin-C partner for tofu.",
+      "source": "Grocery List; Iron Rule"
+    },
+    {
+      "id": "carrots",
+      "name": "Carrots",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "carrot",
+        "carrots"
+      ],
+      "prep": "Cook soft — no hard raw pieces.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "greens",
+      "name": "Lower-oxalate greens (kale, collards or bok choy)",
+      "jobs": [
+        "color",
+        "cover"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "greens",
+        "kale",
+        "collards",
+        "bok choy"
+      ],
+      "prep": "Strip tough stems, chop finely, cook very soft. A calcium contributor, not an anchor.",
+      "source": "Grocery List; Recipe 31"
+    },
+    {
+      "id": "peas",
+      "name": "Frozen peas",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "pea",
+        "peas"
+      ],
+      "prep": "Cook soft; mash or halve for younger eaters.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "tomato",
+      "name": "Tomatoes (crushed, puree or soft chopped)",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "vitaminC": true,
+      "keywords": [
+        "tomato",
+        "tomatoes"
+      ],
+      "prep": "No-added-sugar puree or soft chopped. A vitamin-C partner for lentils and beans.",
+      "source": "Oils & Condiments; Iron Rule"
+    },
+    {
+      "id": "citrus",
+      "name": "Lemons & limes",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "vitaminC": true,
+      "keywords": [
+        "lemon",
+        "lemons",
+        "lime",
+        "limes",
+        "citrus"
+      ],
+      "prep": "A squeeze as the vitamin-C partner for plant iron.",
+      "source": "Grocery List; Iron Rule"
+    },
+    {
+      "id": "peppers",
+      "name": "Bell peppers",
+      "jobs": [
+        "color"
+      ],
+      "allergens": [],
+      "plant": true,
+      "vitaminC": true,
+      "keywords": [
+        "pepper",
+        "peppers",
+        "bell pepper"
+      ],
+      "prep": "Cook soft — no hard raw pieces. A vitamin-C partner for tofu.",
+      "source": "Iron Rule; Glossary (Vitamin-C partner)"
+    },
+    {
+      "id": "avocado",
+      "name": "Avocados",
+      "jobs": [
+        "fat"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "avocado",
+        "avocados"
+      ],
+      "prep": "Ripe; mash or slice thin.",
+      "source": "Grocery List"
+    },
+    {
+      "id": "olive-oil",
+      "name": "Extra-virgin olive oil",
+      "jobs": [
+        "fat"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "olive oil",
+        "oil"
+      ],
+      "prep": "Stir ½–1 tsp into porridges and mashes off heat.",
+      "source": "Oils & Condiments; Energy Density"
+    },
+    {
+      "id": "tahini",
+      "name": "Tahini",
+      "jobs": [
+        "fat",
+        "cover"
+      ],
+      "allergens": [
+        "Sesame"
+      ],
+      "plant": true,
+      "keywords": [
+        "tahini",
+        "sesame"
+      ],
+      "prep": "Always thin it — never a thick spoonful. A calcium contributor, not an anchor.",
+      "source": "Oils & Condiments; Calcium Anchors vs Contributors"
+    },
+    {
+      "id": "sunflower-butter",
+      "name": "Sunflower seed butter",
+      "jobs": [
+        "fat"
+      ],
+      "allergens": [
+        "Sunflower"
+      ],
+      "plant": true,
+      "keywords": [
+        "sunflower",
+        "seed butter",
+        "sunbutter"
+      ],
+      "prep": "Spread in a very thin, see-through layer or thin into food.",
+      "source": "Oils & Condiments; Recipe 22"
+    },
+    {
+      "id": "flax-chia",
+      "name": "Ground flax & chia",
+      "jobs": [
+        "fat"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "flax",
+        "chia"
+      ],
+      "prep": "Plant ALA omega-3. Always ground — never whole or dry.",
+      "source": "Grocery List; Recipe 23"
+    },
+    {
+      "id": "plant-milk",
+      "name": "Fortified unsweetened plant milk",
+      "jobs": [
+        "cover"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "plant milk",
+        "soy milk",
+        "soy beverage",
+        "pea milk",
+        "oat milk",
+        "milk"
+      ],
+      "prep": "Unsweetened and fortified — check calcium and vitamin D on the label. Fortified soy is the USDA-recognized option for ages 12–23 months; pea milk is the highest-protein non-soy choice.",
+      "allergenNote": "Soy milk contains soy; oat milk counts as gluten unless certified gluten-free; coconut beverage contains coconut.",
+      "source": "Grocery List; Flex the Table"
+    },
+    {
+      "id": "plant-yogurt",
+      "name": "Fortified unsweetened dairy-free yogurt",
+      "jobs": [
+        "cover"
+      ],
+      "allergens": [
+        "Soy"
+      ],
+      "allergenOptional": [
+        "Soy"
+      ],
+      "plant": true,
+      "keywords": [
+        "yogurt",
+        "dairy-free yogurt",
+        "soy yogurt"
+      ],
+      "prep": "Unsweetened and fortified for calcium and vitamin D. Choose a soy-free one if avoiding soy.",
+      "source": "Grocery List; Allergen tagging rules"
+    },
+    {
+      "id": "iodized-salt",
+      "name": "Iodized salt (family cooking)",
+      "jobs": [
+        "cover"
+      ],
+      "allergens": [],
+      "plant": true,
+      "keywords": [
+        "iodized salt",
+        "salt"
+      ],
+      "prep": "For the family pot after removing the toddler portion. Don't raise toddler salt to cover iodine.",
+      "source": "Oils & Condiments; Iodine Check"
+    }
+  ],
+  "guidance": [
+    {
+      "when": {
+        "excluded": [
+          "Soy"
+        ]
+      },
+      "job": "cover",
+      "section": "flex",
+      "text": "Soy-free: the most reliable calcium anchors become fewer. Pair a calcium source with a protein/energy partner — see the Soy-Free Calcium & Protein Pairing table."
+    },
+    {
+      "when": {
+        "excluded": [
+          "Egg"
+        ]
+      },
+      "job": "anchor",
+      "section": "flex",
+      "text": "Egg-free → beans, lentils, tofu, fish, seed butters; check protein + iron + choline."
+    },
+    {
+      "when": {
+        "excluded": [
+          "Fish"
+        ]
+      },
+      "job": "anchor",
+      "section": "flex",
+      "text": "Fish-free → eggs, legumes, tofu; chia/flax for ALA; check protein/B12 + omega-3."
+    },
+    {
+      "when": {
+        "excluded": [
+          "Fish",
+          "Egg"
+        ]
+      },
+      "job": "cover",
+      "section": "fish",
+      "text": "With fish and eggs both off the table, use a reliable B12-fortified food and discuss supplementation with the child's clinician."
+    },
+    {
+      "when": {
+        "excluded": [
+          "Peanut"
+        ]
+      },
+      "job": "fat",
+      "section": "flex",
+      "text": "Nut-free → sunflower/pumpkin seed butter; tahini; avocado; olive oil; check energy + healthy fats."
+    },
+    {
+      "when": {
+        "plantOnly": true
+      },
+      "job": "cover",
+      "section": "flex",
+      "text": "All animal foods avoided → legumes, tofu, quinoa and fortified foods; B12, iron, zinc, calcium, D, iodine and omega-3 require deliberate planning and often professional review."
+    },
+    {
+      "when": {
+        "excluded": [
+          "Gluten"
+        ]
+      },
+      "job": "energy",
+      "section": "storage-food-safety",
+      "text": "Avoiding gluten: use certified gluten-free oats if you want oats, and check labels on breads and pasta."
+    },
+    {
+      "when": {
+        "always": true
+      },
+      "job": "anchor",
+      "section": "fish",
+      "text": "Every day, choose one iron anchor. When it is plant-based, add a vitamin-C food."
+    }
+  ],
+  "groups": {
+    "fish": [
+      "fish",
+      "salmon",
+      "trout",
+      "sardine",
+      "pollock",
+      "haddock",
+      "sole",
+      "tilapia"
+    ],
+    "beans": [
+      "bean",
+      "black bean",
+      "white bean",
+      "navy bean",
+      "cannellini",
+      "pinto"
+    ],
+    "legumes": [
+      "bean",
+      "black bean",
+      "white bean",
+      "navy bean",
+      "cannellini",
+      "pinto",
+      "lentil",
+      "chickpea",
+      "hummus",
+      "pea"
+    ],
+    "citrus": [
+      "citrus",
+      "lemon",
+      "lime",
+      "orange"
+    ],
+    "greens": [
+      "greens",
+      "kale",
+      "collards",
+      "bok choy",
+      "spinach"
+    ],
+    "nuts": [
+      "nut butter",
+      "peanut",
+      "almond",
+      "cashew",
+      "walnut",
+      "pecan",
+      "hazelnut",
+      "pistachio"
+    ],
+    "tree nuts": [
+      "almond",
+      "cashew",
+      "walnut",
+      "pecan",
+      "hazelnut",
+      "pistachio",
+      "tree-nut"
+    ],
+    "shellfish": [
+      "shrimp",
+      "crab",
+      "shellfish",
+      "lobster",
+      "prawn"
+    ],
+    "seeds": [
+      "seed",
+      "sesame",
+      "tahini",
+      "sunflower",
+      "flax",
+      "chia",
+      "pumpkin seed"
+    ],
+    "grains": [
+      "oat",
+      "rice",
+      "quinoa",
+      "millet",
+      "pasta",
+      "bread",
+      "pita",
+      "wheat",
+      "flour"
+    ],
+    "wheat": [
+      "wheat",
+      "pasta",
+      "bread",
+      "pita"
+    ]
+  }
+}
