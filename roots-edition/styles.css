@@ -1207,3 +1207,85 @@ th { background: #eee9e1; font-family: Arial, Helvetica, sans-serif; font-size: 
 .kitchen-needs-toggle { margin-top: 10px; }
 .kitchen-avoid-banner { background: #fbf1f1; border: 1px solid #e6c5c5; color: #8b3a3a; border-radius: 6px; padding: 8px 12px; font: 600 14px Arial, Helvetica, sans-serif; margin: 10px 0; }
 @media print { .kitchen-avoid-banner { display: none !important; } }
+
+/* ===== 2026-12-10: mobile critique pass ===== */
+/* Recipe card: "Amounts for" collapses the age switch + household editor so
+   the ingredients sit near the top; the short age/fish guidance stays out. */
+.recipe-servings { margin: 4px 0 6px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--soft2); }
+.recipe-servings > summary {
+  display: flex; align-items: center; gap: 6px; flex-wrap: wrap; min-height: 44px; padding: 8px 12px;
+  cursor: pointer; list-style: none; font: 13px Arial, Helvetica, sans-serif; color: var(--ink);
+}
+.recipe-servings > summary::-webkit-details-marker { display: none; }
+.recipe-servings .rs-label { color: var(--muted); }
+.recipe-servings .rs-value { color: var(--accent); }
+.recipe-servings .rs-change { margin-left: auto; font-weight: 700; color: var(--accent); text-decoration: underline; }
+.recipe-servings[open] .rs-change { text-decoration: none; }
+.recipe-servings[open] .rs-change::after { content: " ▴"; }
+.recipe-servings > summary:focus-visible { outline: 3px solid var(--accent-light); outline-offset: 2px; border-radius: var(--radius); }
+.recipe-servings .rs-body { padding: 0 12px 12px; }
+.recipe-servings .recipe-age-switch { margin-top: 4px; }
+.rs-note { font-size: 13px; color: var(--muted); margin: 4px 0 10px; }
+/* Numbered method steps (same split as Cook Mode) */
+.method-steps { margin: 6px 0 0; padding-left: 1.5em; font-size: 15px; }
+.method-steps li { margin-bottom: 8px; padding-left: 2px; }
+@media print {
+  .recipe-servings > summary, .recipe-servings .recipe-age-switch { display: none; }
+  .recipe-servings { border: none; background: none; }
+  .recipe-servings:not([open]) .rs-body { display: block; }
+}
+
+/* Home: the long essay sits behind one link on phones; always shown on
+   larger screens and in print. */
+.home-more-toggle { display: none; }
+@media (max-width: 900px) {
+  .home-more-toggle {
+    display: block; width: 100%; min-height: 44px; margin: 12px 0; padding: 10px 14px; text-align: left;
+    border: 1px solid var(--rule); border-radius: var(--radius); background: #fff; color: var(--accent);
+    font: 600 14px Arial, Helvetica, sans-serif;
+  }
+  .home-more-toggle::after { content: " ›"; }
+  .home-more.expanded .home-more-toggle::after { content: ""; }
+  .home-more:not(.expanded) .home-more-body { display: none; }
+}
+@media print { .home-more-toggle { display: none !important; } .home-more-body { display: block !important; } }
+
+/* Quick-start grid: an odd last card (e.g. My Kitchen) spans the full row */
+.quick-start-grid > .quick-start-card:last-child:nth-child(odd) { grid-column: 1 / -1; }
+
+/* Phones: the header keeps Search + "Cooking for"; Grocery is in the bottom
+   bar and Dinner tonight leads the home page. */
+@media (max-width: 480px) {
+  .app-header .btn-grocery, .app-header .btn-tonight { display: none; }
+}
+
+/* Contents drawer on phones/tablets: sections first. Category chips become
+   one scrolling row; the allergen filters live on the Recipes page (same
+   saved settings), so the drawer doesn't repeat them. */
+@media (max-width: 900px) {
+  .sidebar-head .cat-row { flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch; padding-bottom: 4px; scrollbar-width: none; }
+  .sidebar-head .cat-row::-webkit-scrollbar { display: none; }
+  .sidebar-head .cat-btn { flex-shrink: 0; white-space: nowrap; }
+  .sidebar-head .allergen-filters { display: none; }
+}
+
+/* Readable minimum: no UI text under 12px */
+.sidebar-head h2, .nav-group-heading, .nav-group-count, .cat-btn .cat-count, .nav-item .nav-badge,
+.search-result-count, .af-clear, .header-age-label, .recipe-age-label, .by-eye, .app-footer,
+.mobile-bottom-nav .nav-btn, .mobile-bottom-nav .nav-btn .nav-badge,
+.grocery-panel .grocery-actions button, .dashboard .mobile-bar span { font-size: 12px !important; }
+.allergen-filters .af-label { font-size: 12px; }
+@media (max-width: 480px) { .app-header .header-age-label { font-size: 12px; } }
+.quick-start-card .desc, .dashboard .card h3, .dashboard .hint, .dashboard .progress, .age-tab, .age-note,
+.meal-day span, .nav-group-caret { font-size: 12px !important; }
+
+/* Sticky header on phones/tablets: the document scrolls there (not .main),
+   and body { height: 100% } capped how far the sticky header could travel,
+   so it slid off after about one screen. Let the body grow instead. */
+@media (max-width: 900px) { html, body { height: auto; min-height: 100%; } }
+/* Phones: the Search row scrolls away; the "Cooking for" row stays pinned.
+   56px = top padding (6) + search row (44) + row gap (6). */
+@media (max-width: 480px) {
+  .app-header { top: -56px; }
+  .sidebar { top: 0; z-index: 75; }
+}

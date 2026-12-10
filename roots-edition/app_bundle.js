@@ -171,6 +171,13 @@ function fmtUnit(unit, q) {
 function fmtAmount(unit, lo, hi) {
   const a = roundFor(unit, lo), b = roundFor(unit, hi);
   const n = a === b ? fmtNum(a) : `${fmtNum(a)}–${fmtNum(b)}`;
+  // A tsp amount that is an exact number of half-tablespoons reads as Tbsp
+  // ("4½ tsp" → "1½ Tbsp"); a Tbsp amount that is an exact number of
+  // eighth-cups reads as cups. Inexact ones keep the original unit with an
+  // "≈" hint, as before.
+  const exact = (x, per) => Math.abs(x / per - Math.round(x / per)) < 1e-9;
+  if (unit === 'tsp' && a >= 3 && exact(a, 1.5) && exact(b, 1.5)) return fmtAmount('tbsp', a / 3, b / 3);
+  if (unit === 'tbsp' && a >= 4 && exact(a, 2) && exact(b, 2)) return fmtAmount('cup', a / 16, b / 16);
   let s = `${n} ${fmtUnit(unit, b)}`;
   if (unit === 'tsp' && a >= 3) {
     const tl = Math.round(a / 3 * 2) / 2, th = Math.round(b / 3 * 2) / 2;
@@ -667,6 +674,13 @@ function recipe(id, title, cat, influence, role, ingredients, method, safety, va
         ageNote = `<strong>${DOM.escape(age.label)}:</strong> ${DOM.escape(age.note)} Amounts are for one child this age: about 2× the toddler protein and about 1¾× everything else${hasFish ? '; ' + DOM.escape(age.fish.charAt(0).toLowerCase() + age.fish.slice(1, -1)) : ''}. Starting points, not targets.${anyEye ? ' Lines marked “scale by eye” aren’t calculated.' : ''}`;
       }
 
+      // The full age note and controls sit in the collapsed "Amounts for" panel;
+      // the short guidance (texture, fish portion, batch rule) stays visible.
+      const servingsSummary = ageKey === 'family' ? `Whole family (${householdLabel(household)})` : age.label;
+      const shortNote = batch
+        ? `<strong>Batch recipe:</strong> these amounts make one shared batch, so they stay the same at every age.`
+        : `${DOM.escape(age.note)}${hasFish ? ' ' + DOM.escape(age.fish) : ''}`;
+
       return `
         <div class="recipe-card" role="article" data-recipe-id="${DOM.escapeAttr(this.id)}">
           <button type="button" class="back-to-list" data-open-list>‹ All recipes</button>
@@ -676,15 +690,10 @@ function recipe(id, title, cat, influence, role, ingredients, method, safety, va
             <span class="role">${DOM.escape(this.role)}</span>
             <span>Yield: ${DOM.escape(this.baseYield)}${ageKey !== '1-3' && !batch ? ' (toddler base)' : ''}</span>
             <span class="badge-tag time">⏱️ ${DOM.escape(this.prepTime)} prep · ${DOM.escape(this.cookTime)} cook</span>
-            <span class="badge-tag difficulty">${difficultyStars} ${DOM.escape(this.difficulty)}</span>
+            ${this.difficulty && this.difficulty !== 'Easy' ? `<span class="badge-tag difficulty">${difficultyStars} ${DOM.escape(this.difficulty)}</span>` : ''}
             ${dietaryTags}
             ${allergenTags}
           </div>
-          <div class="recipe-age-switch" role="group" aria-label="Show amounts for">
-            <span class="recipe-age-label">Cooking for</span>
-            ${[['1-3','Ages 1–3'],['4-6','4–6'],['7+','7+'],['family','Whole family']].map(([k,l]) => `<button type="button" class="recipe-age-btn${k === ageKey ? ' active' : ''}" data-age="${k}" aria-pressed="${k === ageKey}">${l}</button>`).join('')}
-          </div>
-          <div class="age-adaptation">${ageNote}</div>
           <div class="recipe-actions">
             <button type="button" class="btn-cooking-mode" data-recipe-id="${DOM.escapeAttr(this.id)}">👨‍🍳 Cook Mode</button>
             <button type="button" class="btn-favorite ${isFav ? 'active' : ''}" data-recipe-id="${DOM.escapeAttr(this.id)}" aria-label="${isFav ? 'Remove from' : 'Add to'} favorites">
@@ -694,8 +703,19 @@ function recipe(id, title, cat, influence, role, ingredients, method, safety, va
               🛒 Add to Grocery
             </button>
           </div>
+          <details class="recipe-servings"${recipeServingsOpen ? ' open' : ''}>
+            <summary><span class="rs-label">Amounts for</span> <strong class="rs-value">${DOM.escape(servingsSummary)}</strong><span class="rs-change" aria-hidden="true">Change</span></summary>
+            <div class="rs-body">
+              <div class="recipe-age-switch" role="group" aria-label="Show amounts for">
+                <span class="recipe-age-label">Cooking for</span>
+                ${[['1-3','Ages 1–3'],['4-6','4–6'],['7+','7+'],['family','Whole family']].map(([k,l]) => `<button type="button" class="recipe-age-btn${k === ageKey ? ' active' : ''}" data-age="${k}" aria-pressed="${k === ageKey}">${l}</button>`).join('')}
+              </div>
+              <div class="age-adaptation">${ageNote}</div>
+            </div>
+          </details>
+          ${shortNote ? `<p class="rs-note">${shortNote}</p>` : ''}
           <div class="recipe-section"><strong>Ingredients</strong><ul class="ingredients-list" role="list">${ingredientsItems}</ul></div>
-          <div class="recipe-section"><strong>Method</strong><div class="method-text">${DOM.escape(this.method)}</div></div>
+          <div class="recipe-section"><strong>Method</strong><ol class="method-steps">${methodSteps(this.method).map(st => `<li>${DOM.escape(st)}</li>`).join('')}</ol></div>
           <div class="safety-note"><strong>🛡️ Toddler Safety:</strong> ${DOM.escape(this.safety)}</div>
           ${allergenNoteHtml}${this.variations ? `<div class="variations-note"><strong>Family variations:</strong> ${DOM.escape(this.variations)}</div>` : ''}
         </div>
@@ -704,6 +724,15 @@ function recipe(id, title, cat, influence, role, ingredients, method, safety, va
   };
   return recipeObj;
 }
+
+// Method text → steps. Same sentence split as Cook Mode, so the numbered
+// steps on the card and in Cook Mode always match.
+function methodSteps(method) {
+  return String(method || '').split(/\.\s+/).map(x => x.trim().replace(/\.$/, '')).filter(Boolean).map(x => x + '.');
+}
+// Whether the recipe card's "Amounts for" panel is open. Kept across
+// re-renders (changing age or household re-draws the card).
+let recipeServingsOpen = false;
 
 // "Who's at your table" editor — used on recipe cards (Whole family) and
 // in the Plan panel. Buttons are handled by one delegated listener.
@@ -776,13 +805,16 @@ const appData = {
       </div>
 
       <div class="quick-start-grid" role="navigation" aria-label="Quick start">
-        <div class="quick-start-card" role="button" tabindex="0" data-nav="recipes"><span class="icon">🍳</span><div class="label">Browse Recipes</div><div class="desc">42 family recipes</div></div>
+        <div class="quick-start-card" role="button" tabindex="0" data-nav="recipes"><span class="icon">🍳</span><div class="label">Browse Recipes</div><div class="desc">47 family recipes</div></div>
         <div class="quick-start-card" role="button" tabindex="0" data-nav="planner"><span class="icon">📅</span><div class="label">Plan the Week</div><div class="desc">7-day meal schedule</div></div>
         <div class="quick-start-card" role="button" tabindex="0" data-nav="formulas"><span class="icon">🧪</span><div class="label">Master Formulas</div><div class="desc">6 cooking patterns</div></div>
         <div class="quick-start-card" role="button" tabindex="0" data-nav="guides"><span class="icon">📖</span><div class="label">Guides & Resources</div><div class="desc">Nutrition & foodways</div></div>
       </div>
       <p class="home-offline">Once it has loaded, Roots keeps working offline — handy in a kitchen with weak Wi-Fi.</p>
-
+      <div class="callout">This is a general planning resource, not medical advice. Review a fully dairy-free or highly restricted pattern with the child's pediatrician or pediatric dietitian if growth, allergy, feeding difficulty, or nutrient adequacy is a concern.</div>
+      <div class="home-more" id="home-more">
+      <button type="button" class="home-more-toggle" data-home-more aria-expanded="false" aria-controls="home-more-body">Read the parent's note, nutrition basics &amp; feeding notes</button>
+      <div class="home-more-body" id="home-more-body">
       <h2>A Note to Conscientious Parents</h2>
       <p>You do not need to feed a perfect toddler. You need a steady pattern you can keep up. That means enough energy and protein, regular iron-rich foods, and calcium and vitamin D. It means B12 and iodine when needed, healthy fats, and a mix of fruits and vegetables. And it means food your children can eat safely and enjoy.</p>
       <p>This book is intentionally dairy-free as a family food pattern. It is not a claim that dairy is harmful. When dairy is removed, its nutritional jobs need to be replaced deliberately.</p>
@@ -791,7 +823,6 @@ const appData = {
       <h2>Foodways Belong at the Table</h2>
       <p>Global and Indigenous food traditions are part of how this pattern is built—not garnish. Recipes draw on pantry ideas, ingredients, and flavor paths from many regions while staying practical for a family meal. Influence is not the same as claiming authenticity. When a family has its own traditions, those take priority; this book is a framework that can make room for them.</p>
       <p>The fuller Foodways section later in the book names regional and Indigenous references in more detail.</p>
-      <div class="callout">This is a general planning resource, not medical advice. Review a fully dairy-free or highly restricted pattern with the child's pediatrician or pediatric dietitian if growth, allergy, feeding difficulty, or nutrient adequacy is a concern.</div>
       <h2>The Nutritional Architecture</h2>
       <ul>
         <li><strong>ANCHOR</strong> — protein and/or iron: fish, egg, lentils, beans, chickpeas, tofu.</li>
@@ -806,6 +837,8 @@ const appData = {
       <p>If breastfeeding: the AAP supports continued breastfeeding, alongside solid foods, for as long as it's mutually wanted by parent and child — commonly two years or beyond. Keep offering the family table as written; nursing and solids work alongside each other rather than competing.</p>
       <p>If using formula past 12 months: standard infant formula is designed for the first year, and most toddlers eating a varied, fortified diet do not need a specialty "toddler formula" or "toddler milk" — the AAP notes these products aren't nutritionally complete or regulated the same way infant formula is, and typically offer nothing that a fortified plant milk and varied solid diet don't already cover. Whether and how long to continue any formula past 12 months is a conversation for your pediatrician, not something this book can resolve in general terms.</p>
       <p>Either way, breastmilk or formula intake is one more input alongside the food pattern in this book, not a competing plan — talk to your pediatrician or a lactation consultant about your specific situation, especially around how it affects appetite for solids or overall nutrient coverage.</p>
+      </div>
+      </div>
     `
     },
     {
@@ -1811,6 +1844,11 @@ function updateCategoryCounts() {
     const c = s.category || 'guide';
     counts[c] = (counts[c] || 0) + 1;
   });
+  // All the master formulas share one page; count the formulas themselves
+  // (rows of its table) so the chip agrees with "6 cooking patterns".
+  const fsec = sections.find(s => s.id === 'formulas');
+  const frows = fsec && typeof fsec.content === 'string' ? (fsec.content.match(/<tr>\s*<td>/g) || []).length : 0;
+  if (frows) counts.formula = frows;
   document.querySelectorAll('#cat-buttons .cat-btn[data-cat]').forEach(btn => {
     const cat = btn.getAttribute('data-cat');
     const span = btn.querySelector('.cat-count');
@@ -2209,7 +2247,7 @@ function renderRecipeList(filter) {
     const allergens = (r.allergens || []).map(a => optional.includes(a) ? `${a} (optional)` : a);
     const freeOptions = excluded.filter(ex => optional.includes(ex)).map(ex => `${ex.toLowerCase()}-free option`);
     const total = minutes(r.prepTime) + minutes(r.cookTime);
-    const meta = [`⏱ ${total} min`, r.difficulty, allergens.length ? 'Contains ' + allergens.join(', ') : 'No common allergens flagged'].concat(freeOptions);
+    const meta = [`⏱ ${total} min`].concat(r.difficulty && r.difficulty !== 'Easy' ? [r.difficulty] : []).concat([allergens.length ? 'Contains ' + allergens.join(', ') : 'No common allergens flagged']).concat(freeOptions);
     return `<button type="button" class="recipe-row" data-recipe-id="${DOM.escapeAttr(r.id)}"><span class="recipe-row-title">${favs.includes(r.id) ? '⭐ ' : ''}${DOM.escape(r.title)}</span><span class="recipe-row-meta">${DOM.escape(meta.join(' · '))}</span></button>`;
   }).join('');
   const filterCount = excluded.length + (plantOnly ? 1 : 0);
@@ -2292,7 +2330,7 @@ function renderTonight(limit = 30, pantry = '') {
 let activeTimer = null;
 function openCookingMode(id) {
   const item = RECIPES.find(r => r.id === id); if (!item) return;
-  const steps = item.method.split(/\.\s+/).filter(Boolean);
+  const steps = methodSteps(item.method);
   document.getElementById('cooking-content').innerHTML = `<h2>👨‍🍳 ${DOM.escape(item.title.replace(/^\d+\s*/, ''))}</h2><p><strong>Ingredients</strong><br>${scaleIngredientLines(item, AppState.getState().age, AppState.getHousehold()).map(l => l.scaled ? `<strong>${DOM.escape(l.amount)}</strong> ${DOM.escape(l.rest)}` : DOM.escape(l.text) + (l.byEye ? ' <em>(scale by eye)</em>' : '')).join('<br>')}</p><div>${steps.map((step, i) => `<div class="cooking-step"><span class="step-number">${i + 1}</span>${DOM.escape(step)}</div>`).join('')}</div><div class="timer-display" id="timer-display">00:00</div><div class="timer-controls"><button type="button" id="timer-start">Start timer</button><button type="button" id="timer-pause">Pause</button><button type="button" id="timer-reset">Reset</button></div>`;
   const seconds = Math.max(60, (minutes(item.prepTime) + minutes(item.cookTime)) * 60); let remaining = seconds;
   const display = () => document.getElementById('timer-display').textContent = `${String(Math.floor(remaining / 60)).padStart(2, '0')}:${String(remaining % 60).padStart(2, '0')}`;
@@ -2640,6 +2678,10 @@ function printCurrentView() {
 // QUICK START
 // ============================================================
 function setupRecipeAgeSwitch() {
+  // "toggle" doesn't bubble, so listen in the capture phase.
+  document.getElementById('main').addEventListener('toggle', e => {
+    if (e.target.classList && e.target.classList.contains('recipe-servings')) recipeServingsOpen = e.target.open;
+  }, true);
   // Delegated: recipe cards are re-rendered on every age change.
   document.getElementById('main').addEventListener('click', e => {
     const btn = e.target.closest('.recipe-age-btn');
@@ -2649,6 +2691,18 @@ function setupRecipeAgeSwitch() {
     if (typeof window.syncAgeUI === 'function') window.syncAgeUI(age);
     const again = document.querySelector(`.recipe-age-btn[data-age="${age}"]`);
     if (again) again.focus();
+  });
+}
+
+function setupHomeMore() {
+  document.getElementById('main').addEventListener('click', e => {
+    const btn = e.target.closest('[data-home-more]');
+    if (!btn) return;
+    const box = btn.closest('.home-more');
+    const open = !box.classList.contains('expanded');
+    box.classList.toggle('expanded', open);
+    btn.setAttribute('aria-expanded', String(open));
+    btn.textContent = open ? 'Show less' : "Read the parent's note, nutrition basics & feeding notes";
   });
 }
 
@@ -2835,6 +2889,7 @@ document.addEventListener("DOMContentLoaded", async () => {
   renderChecklist();
   renderGrocery();
   setupQuickStart();
+  setupHomeMore();
   setupRecipeAgeSwitch();
   setupRecipeList();
   renderHouseholdPanel();
