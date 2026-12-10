@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "about": "The Roots Edition food library: foods the book itself names for each nutritional job, with the book's own allergen tags and toddler-prep notes. Built 2026-12-06 from Global_Toddler_Table_Roots_Edition_MASTER.md. Used by the app's Family Food List and by the roots-recipe-drafter skill. Change only with the author's approval, and keep it in step with MASTER.",
+  "about": "The Roots Edition food library: foods the book itself names for each nutritional job, with the book's own allergen tags and toddler-prep notes. Built 2026-12-06 from Global_Toddler_Table_Roots_Edition_MASTER.md. Used by the app's Family Food List and by the roots-recipe-drafter skill. Change only with the author's approval, and keep it in step with MASTER. Peanut and Coconut are allergen chips with no food entry because they appear only in optional or variation uses.",
   "jobs": {
     "anchor": {
       "label": "Anchor",
@@ -90,7 +90,7 @@
         "fish"
       ],
       "prep": "Lower-mercury Best Choice. Mash the soft bones completely and check by hand. Soft bones supply calcium.",
-      "source": "Recipes 11, 39; Soy-Free Calcium table"
+      "source": "Recipes 11, 39, 43; Soy-Free Calcium table"
     },
     {
       "id": "white-fish",
@@ -144,7 +144,7 @@
         "lentils",
         "red lentils"
       ],
-      "prep": "No soaking needed. Simmer 15–18 minutes until broken down. Pair with a vitamin-C food.",
+      "prep": "No soaking needed. Simmer 12–18 minutes until broken down. Pair with a vitamin-C food.",
       "source": "Grocery List; Before You Cook; Iron Rule"
     },
     {
@@ -196,7 +196,7 @@
         "beans"
       ],
       "prep": "Mash well. A calcium contributor, not a calcium anchor.",
-      "source": "Grocery List; Soy-Free Calcium table"
+      "source": "Grocery List; Soy-Free Calcium table; Recipe 45"
     },
     {
       "id": "tofu",
@@ -299,7 +299,7 @@
         "quinoa"
       ],
       "prep": "Cook fully, about 15 minutes covered.",
-      "source": "Grocery List"
+      "source": "Grocery List; Roots Porridge; Recipe 44"
     },
     {
       "id": "rice",
@@ -686,8 +686,8 @@
         "flax",
         "chia"
       ],
-      "prep": "Plant ALA omega-3. Always ground — never whole or dry.",
-      "source": "Grocery List; Recipe 23"
+      "prep": "Plant ALA omega-3. Flax: always ground. Chia: finely ground, or whole only after soaking until fully gelled — never dry.",
+      "source": "Grocery List; Recipes 23, 47; Storage & Food Safety (chia rule)"
     },
     {
       "id": "plant-milk",
@@ -702,12 +702,11 @@
         "soy milk",
         "soy beverage",
         "pea milk",
-        "oat milk",
-        "milk"
+        "oat milk"
       ],
-      "prep": "Unsweetened and fortified — check calcium and vitamin D on the label. Fortified soy is the USDA-recognized option for ages 12–23 months; pea milk is the highest-protein non-soy choice.",
+      "prep": "Unsweetened and fortified — check calcium and vitamin D on the label. USDA's MyPlate toddler plans (based on the 2020–2025 Dietary Guidelines) count fortified soy for ages 12–23 months; pea milk is the highest-protein non-soy choice.",
       "allergenNote": "Soy milk contains soy; oat milk counts as gluten unless certified gluten-free; coconut beverage contains coconut.",
-      "source": "Grocery List; Flex the Table"
+      "source": "Grocery List; Flex the Table; Recipes 46, 47"
     },
     {
       "id": "plant-yogurt",

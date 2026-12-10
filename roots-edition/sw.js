@@ -9,7 +9,7 @@
 // every page load for /index.html is answered from the './' entry, and any
 // response that was redirected is re-wrapped as a clean copy before it is
 // cached or served.
-const CACHE_NAME = 'roots-edition-v19'; // v17 (2026-12-06): My Kitchen (account.js, supabase-config.js); v18: Family needs + food_library.json; v19 (2026-12-07): recipes 43-47, R17 vitamin-C, chia rule
+const CACHE_NAME = 'roots-edition-v21'; // v21 (2026-12-10): sign-in switched on (email + password); v17 (2026-12-06): My Kitchen (account.js, supabase-config.js); v18: Family needs + food_library.json; v19 (2026-12-07): recipes 43-47, R17 vitamin-C, chia rule; v20 (2026-12-10): food_library fixes, cook times, MyPlate wording
 const APP_SHELL = [
   './',
   './styles.css',

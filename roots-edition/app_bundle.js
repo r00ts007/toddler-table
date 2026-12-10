@@ -1088,7 +1088,7 @@ const appData = {
       content: `
       <h1>Flex the Table</h1>
       <h2>Dairy-Free &amp; Soy-Optional</h2>
-      <p>For ages 12–23 months, USDA MyPlate recognizes calcium-fortified soy milk and yogurt as plant-based dairy-group alternatives. Other plant beverages vary—check labels.</p>
+      <p>For ages 12–23 months, USDA's MyPlate toddler plans count calcium-fortified soy milk and yogurt in the dairy group. Those plans are built on the 2020–2025 Dietary Guidelines; the 2025–2030 Guidelines (released January 2026) don't address plant milks for toddlers. Other plant beverages vary—check labels.</p>
       <h2>Calcium Anchors vs Contributors</h2>
       <ul>
         <li><strong>Anchors:</strong> calcium-fortified soy beverage/yogurt, calcium-set tofu.</li>
@@ -1563,7 +1563,7 @@ const appData = {
         <p><strong>Lower-mercury fish</strong><br>
         Fish that generally contain lower levels of mercury and are more suitable for regular inclusion in children's diets. Species matters more than whether fish is wild-caught or farmed.</p>
         <p><strong>MyPlate</strong><br>
-        The USDA's current dietary guidance framework, referenced here for its recognition of calcium-fortified soy beverages and yogurts as dairy-group equivalents for young children.</p>
+        The USDA's food-group guidance from 2011 to 2025, built on the 2020–2025 Dietary Guidelines and replaced as the main federal graphic in January 2026. Referenced here for its toddler plans, which count calcium-fortified soy beverages and yogurts as dairy-group equivalents.</p>
         <p><strong>Nutritional architecture</strong><br>
         The central Roots framework for building meals around nutritional jobs rather than trying to make one “perfect” food do everything. The five jobs are: Anchor · Energy · Color · Fat · Cover.</p>
         <p><strong>Omega-3</strong><br>
@@ -1611,7 +1611,7 @@ const appData = {
       content: `
       <h1>References &amp; Evidence Notes</h1>
       <ul>
-        <li>USDA MyPlate — toddler food-group and meal-pattern guidance, including fortified soy beverage/yogurt as a relevant plant-based dairy-group alternative for ages 12–23 months.</li>
+        <li>USDA MyPlate (based on the Dietary Guidelines for Americans, 2020–2025) — toddler food-group plans for ages 12–23 months, which count fortified soy milk and yogurt in the dairy group. The 2025–2030 Guidelines (released January 2026) replaced the MyPlate graphic and do not address plant milks for toddlers.</li>
         <li>FDA/EPA — Advice About Eating Fish for Children Ages 1–11 Years; Best Choices, serving guidance and recreational-fish advisories.</li>
         <li>NIH Office of Dietary Supplements — reference information for iron, calcium, vitamin D, vitamin B12, zinc, iodine and choline.</li>
         <li>American Academy of Pediatrics / HealthyChildren.org — toddler nutrition, beverages, allergens, choking prevention and screen-time guidance; Digital Ecosystems, Children, and Adolescents: Policy Statement (Pediatrics, Vol. 157, Issue 2, 2026) — the AAP's current screen-guidance framework (the "5 C's": Child, Content, Calm, Crowding Out, Communication), referenced in Screens, Attention &amp; The Family Table and Appendix: Screens Beyond the Table.</li>

@@ -1149,7 +1149,7 @@ th { background: #eee9e1; font-family: Arial, Helvetica, sans-serif; font-size: 
 .kitchen-confirm p { margin: 0 0 10px; font-size: 14px; }
 .kitchen-confirm .kitchen-btn { margin-right: 6px; }
 .kitchen-form label { display: block; font: 600 13px Arial, Helvetica, sans-serif; margin: 12px 0 4px; color: var(--ink); }
-.kitchen-form input[type="text"], .kitchen-form input[type="email"], .kitchen-form select, .kitchen-form textarea {
+.kitchen-form input[type="text"], .kitchen-form input[type="email"], .kitchen-form input[type="password"], .kitchen-form select, .kitchen-form textarea {
   width: 100%; padding: 10px; border: 1px solid var(--rule); border-radius: 6px;
   background: #fff; color: var(--ink); font-size: 16px; font-family: inherit; min-height: 44px;
 }
