@@ -1,36 +1,41 @@
-# toddler-table
-# The Global Toddler Table — Roots Edition
+# Roots Global Toddler
 
-A dairy-free, land-meat-free family food system for toddlers and young children.
+From *The Global Toddler Table — Roots Edition*: a dairy-free, land-meat-free family food system for children ages 1–7. One family meal, adapted for ages 1–3, 4–6 and 7+, built on fish, eggs, beans and plants. Soy is optional.
 
 **Created by DC Roots**
 
-🔗 **Live Demo:** https://r00ts007.github.io/toddler-table/
+🔗 **Open the app:** https://global-toddler-table.pages.dev
+(Also on GitHub Pages: https://r00ts007.github.io/toddler-table/)
 
 ---
 
-## Overview
+## What's in the app
 
-- 30 core recipes
-- 6 master formulas
-- 5 emergency meals
-- Interactive grocery list
-- Weekly meal planner
-- Age-appropriate guidance (1-3, 4-6, 7+)
-- Batch cooking
-- Offline-ready PWA
+- 47 recipes, including 10 emergency and no-cook meals
+- 6 Roots Formulas (Porridge, Bowl, Stew, Spread, Cake/Patty, Leftover)
+- Age-scaled amounts for 1–3, 4–6 and 7+
+- Family food list and custom avoid list
+- Weekly planner and grocery list
+- Cooking mode
+- Optional sign-in to save favorites and plans
+- Works offline and installs to your Home Screen
 
 ---
 
-## Quick Start
+## Repository layout
 
-Open the live URL above, or download `index.html` and open in any browser.
+- `roots-edition/` — the current app (the same files deployed to Cloudflare Pages)
+- `docs/roots-edition-supabase/` — sign-in database setup
+- `archive/old-single-file-app/` — the earlier single-file version, kept for reference
+- `index.html`, `sw.js` — forward the GitHub Pages address to the current app and clear the old app's offline copy
+
+To deploy, upload the whole `roots-edition/` folder (with `index.html` at its top level) as a new Cloudflare Pages deployment.
 
 ---
 
 ## License
 
-MIT License — see LICENSE file for details.
+MIT License — see the License file for details.
 
 **Disclaimer:** This is a general planning resource, not medical advice.
 
