@@ -16,6 +16,9 @@
 
   const CFG = window.ROOTS_SUPABASE || {};
   const CONFIGURED = !!(CFG.url && CFG.anonKey);
+  // 'password' = email + password (works with Supabase's default emails).
+  // 'code' = emailed 6-digit code; needs custom email (SMTP) set up first.
+  const SIGN_IN_MODE = CFG.signIn === 'code' ? 'code' : 'password';
   const TABLE = 'roots_user_data';
   const AUTH_STORAGE_KEY = 'roots_auth';
   const RECIPES_KEY = 'roots_my_recipes';
@@ -848,6 +851,31 @@
         ${confirm}`;
     }
     const msg = a.msg ? `<p class="kitchen-msg" role="alert">${esc(a.msg)}</p>` : '';
+    if (SIGN_IN_MODE === 'password') {
+      if (a.step === 'check-email') {
+        return `${what}
+          <div class="kitchen-form">
+            ${msg}
+            <p>Almost done. We sent a confirmation email to <strong>${esc(a.email)}</strong>. Tap the link in it (check spam too), then come back here and sign in with your email and password.</p>
+            <div class="kitchen-actions">
+              <button type="button" class="kitchen-btn primary" data-act="restart">I’ve confirmed — sign in</button>
+            </div>
+          </div>`;
+      }
+      return `${what}
+        <form class="kitchen-form" id="kitchen-pw-form" novalidate>
+          ${msg}
+          <label for="kitchen-email">Email</label>
+          <input id="kitchen-email" name="email" type="email" autocomplete="username" inputmode="email" value="${esc(a.email)}" required>
+          <label for="kitchen-password">Password</label>
+          <input id="kitchen-password" name="password" type="password" autocomplete="current-password" minlength="8" maxlength="72" required>
+          <div class="kitchen-actions">
+            <button type="submit" class="kitchen-btn primary" name="mode" value="signin" ${a.busy ? 'disabled' : ''}>${a.busy ? 'Please wait…' : 'Sign in'}</button>
+            <button type="submit" class="kitchen-btn" name="mode" value="signup" ${a.busy ? 'disabled' : ''}>Create account</button>
+          </div>
+          <p class="kitchen-hint">New here? Enter your email and a password of at least 8 characters, then tap Create account. Password reset by email is coming in a later update.</p>
+        </form>`;
+    }
     if (a.step === 'code') {
       return `${what}
         <form class="kitchen-form" id="kitchen-code-form" novalidate>
@@ -911,6 +939,46 @@
     } catch (err) {
       a.msg = friendlyError(err);
       state.focus = '#kitchen-code';
+    } finally { a.busy = false; if (isOpen()) render(); }
+  }
+
+  function pwError(err, signingUp) {
+    const m = (err && (err.message || err.msg)) || '';
+    if (!navigator.onLine) return 'You’re offline. Connect to the internet to sign in.';
+    if (/invalid login credentials/i.test(m)) return 'That email and password don’t match. Check them and try again.';
+    if (/email not confirmed/i.test(m)) return 'Please confirm your email first — tap the link in the email we sent, then sign in.';
+    if (/already registered|already exists/i.test(m)) return 'That email already has an account. Tap Sign in instead.';
+    if (/password/i.test(m) && /(least|short|weak|characters)/i.test(m)) return 'Choose a longer password (at least 8 characters).';
+    if (/rate|seconds|too many/i.test(m)) return 'Too many tries. Please wait a few minutes and try again.';
+    return signingUp ? 'We couldn’t create the account. Please try again.' : 'We couldn’t sign you in. Please try again.';
+  }
+
+  async function passwordAuth(email, password, signingUp) {
+    const a = state.account;
+    a.busy = true; a.msg = ''; a.email = email; render();
+    try {
+      await ensureClient();
+      if (signingUp) {
+        const { data, error } = await client.auth.signUp({ email, password });
+        if (error) throw error;
+        if (data && data.user && Array.isArray(data.user.identities) && data.user.identities.length === 0) {
+          throw new Error('User already registered');
+        }
+        if (!(data && data.session)) {
+          a.step = 'check-email'; a.busy = false; render(); return;
+        }
+        session = data.session;
+      } else {
+        const { data, error } = await client.auth.signInWithPassword({ email, password });
+        if (error) throw error;
+        session = (data && data.session) || session;
+      }
+      a.step = 'email'; a.msg = ''; a.busy = false;
+      render(); updateBadge();
+      await syncNow('signin');
+    } catch (err) {
+      a.msg = pwError(err, signingUp);
+      state.focus = '#kitchen-password';
     } finally { a.busy = false; if (isOpen()) render(); }
   }
 
@@ -1031,6 +1099,18 @@
         state.draft = null; state.id = r.id; state.view = 'detail'; state.focus = '#kr-title';
         render(); toast('Recipe saved.');
       }
+    } else if (form.id === 'kitchen-pw-form') {
+      const email = (form.elements.email.value || '').trim();
+      const password = form.elements.password.value || '';
+      const signingUp = !!(e.submitter && e.submitter.value === 'signup');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        state.account.msg = 'Enter a valid email address.'; state.account.email = email; state.focus = '#kitchen-email'; render(); return;
+      }
+      if (password.length < 8) {
+        state.account.msg = signingUp ? 'Choose a password of at least 8 characters.' : 'Enter your password (at least 8 characters).';
+        state.account.email = email; state.focus = '#kitchen-password'; render(); return;
+      }
+      passwordAuth(email, password, signingUp);
     } else if (form.id === 'kitchen-email-form') {
       const email = (form.elements.email.value || '').trim();
       if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
